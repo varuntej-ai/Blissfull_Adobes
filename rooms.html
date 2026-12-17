@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms, Budgets &amp; Locations | Blissful Adobes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2; --surface: #FFFFFF; --primary: #1B4332; --primary-light: #2D6A4F;
+      --gold: #C9A227; --text: #1E2421; --muted: #5C6660; --border: #E6E0D4; --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, .brand-title { font-family: 'Playfair Display', Georgia, serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .navbar { background: rgba(250, 247, 242, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+    .brand-icon { width: 36px; height: 36px; background: var(--primary); color: var(--gold); border-radius: 10px; display: grid; place-items: center; font-family: 'Playfair Display', serif; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+    .btn-nav { background: var(--primary); color: #fff !important; padding: 0.6rem 1.25rem; border-radius: 999px; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+
+    .page-header { background: var(--primary); color: #fff; padding: 3.2rem 1.5rem; text-align: center; }
+    .page-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .page-header p { color: #D8E2DC; max-width: 640px; margin: 0 auto; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+    .filter-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; margin-bottom: 2.25rem; display: grid;
+      grid-template-columns: repeat(5, 1fr) auto; gap: 0.9rem; align-items: end;
+    }
+    .field label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .field select, .field input { width: 100%; padding: 0.68rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; background: #FCFBF9; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.76rem 1.4rem; border-radius: 10px; font-weight: 600; cursor: pointer; display: inline-block; }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.75rem; }
+    .room-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+    .room-visual { height: 170px; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+    .visual-top { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .room-badge { background: rgba(255,255,255,0.22); padding: 0.28rem 0.75rem; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
+    .room-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .room-title { font-size: 1.32rem; color: var(--primary); margin-bottom: 0.35rem; }
+    .room-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.8rem; }
+    .room-desc { font-size: 0.92rem; color: #3E4742; margin-bottom: 1rem; flex: 1; }
+    .amenity-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
+    .tag { background: #F0ECE3; color: var(--primary); font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 6px; }
+    .room-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .price { font-size: 1.3rem; font-weight: 700; color: var(--primary); }
+    .price span { font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+
+    .empty-state { text-align: center; padding: 3.5rem; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); }
+    footer { background: #143125; color: #D8E2DC; padding: 2.5rem 1.5rem; margin-top: 4rem; text-align: center; font-size: 0.9rem; }
+
+    @media (max-width: 960px) { .filter-panel { grid-template-columns: 1fr 1fr; } .filter-panel button { grid-column: span 2; } }
+    @media (max-width: 720px) {
+      .filter-panel { grid-template-columns: 1fr; } .filter-panel button { grid-column: span 1; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 1.25rem; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand"><span class="brand-icon">BA</span><span class="brand-title">Blissful Adobes</span></a>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/rooms" class="active">Rooms &amp; Budgets</a></li>
+        <li><a href="/explore">Live Hotels Online</a></li>
+        <li><a href="/my-bookings">My Bookings</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/admin">Staff Portal</a></li>
+        <li><a href="/book" class="btn-nav">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <h1>Rooms, Budgets &amp; Locations</h1>
+    <p>From $55/night budget studios to private coastal villas. Need another city? Try our <a href="/explore" style="color: #F3D574; text-decoration: underline;">Live Online Hotel Finder</a>.</p>
+  </header>
+
+  <main class="container">
+    <form class="filter-panel" method="GET" action="/rooms">
+      <div class="field">
+        <label for="location">Location</label>
+        <select id="location" name="location">
+          <option value="All" {% if selected_location == 'All' %}selected{% endif %}>All Locations</option>
+          {% for loc in locations %}
+          <option value="{{ loc }}" {% if selected_location == loc %}selected{% endif %}>{{ loc }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="budget_tier">Budget Tier</label>
+        <select id="budget_tier" name="budget_tier">
+          <option value="All" {% if selected_budget == 'All' %}selected{% endif %}>All Tiers</option>
+          <option value="Budget" {% if selected_budget == 'Budget' %}selected{% endif %}>Budget</option>
+          <option value="Mid-Range" {% if selected_budget == 'Mid-Range' %}selected{% endif %}>Mid-Range</option>
+          <option value="Luxury" {% if selected_budget == 'Luxury' %}selected{% endif %}>Luxury</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+          <option value="All" {% if selected_category == 'All' %}selected{% endif %}>All Categories</option>
+          {% for cat in categories %}
+          <option value="{{ cat }}" {% if selected_category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="guests">Guests</label>
+        <select id="guests" name="guests">
+          <option value="1" {% if selected_guests == 1 %}selected{% endif %}>1+ Guest</option>
+          <option value="2" {% if selected_guests == 2 %}selected{% endif %}>2+ Guests</option>
+          <option value="3" {% if selected_guests == 3 %}selected{% endif %}>3+ Guests</option>
+          <option value="4" {% if selected_guests == 4 %}selected{% endif %}>4+ Guests</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="max_price">Max Price ($)</label>
+        <input type="number" id="max_price" name="max_price" min="50" max="1000" step="10" value="{{ selected_max_price }}" />
+      </div>
+      <button type="submit" class="btn-primary">Apply Filters</button>
+    </form>
+
+    {% if rooms %}
+    <div class="rooms-grid">
+      {% for room in rooms %}
+      <article class="room-card">
+        <div class="room-visual" style="background: linear-gradient(135deg, {{ room.accent_color }}, #0F291E);">
+          <div class="visual-top">
+            <span class="room-badge">{{ room.badge }}</span>
+            <span class="room-badge">{{ room.budget_tier }}</span>
+          </div>
+          <div style="font-size: 0.85rem; opacity: 0.92;">&#128205; {{ room.location }} &bull; {{ room.category }} &bull; {{ room.size_sqft }} sq ft</div>
+        </div>
+        <div class="room-body">
+          <h2 class="room-title">{{ room.name }}</h2>
+          <div class="room-meta">Max {{ room.max_guests }} Guests &bull; {{ room.bed_type }}</div>
+          <p class="room-desc">{{ room.description }}</p>
+          <div class="amenity-tags">
+            {% for am in room.amenities %}
+            <span class="tag">{{ am }}</span>
+            {% endfor %}
+          </div>
+          <div class="room-footer">
+            <div class="price">${{ room.price_per_night }} <span>/ night</span></div>
+            <a href="/book?room_id={{ room.room_id }}" class="btn-primary">Reserve</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>No rooms matched your filters</h3>
+      <p style="color: var(--muted); margin: 0.6rem 0 1.2rem;">Try resetting filters or searching real-time hotels online in any city.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/rooms" class="btn-primary">Reset Filters</a>
+        <a href="/explore" class="btn-primary" style="background: var(--gold); color: #1A1A1A;">Explore Live Hotels Online</a>
+      </div>
+    </div>
+    {% endif %}
+  </main>
+
+  <footer>
+    &copy; 2026 Blissful Adobes Hotel Booking System &bull; Powered by Flask, Amazon DynamoDB &amp; Amazon SNS
+  </footer>
+</body>
+</html>

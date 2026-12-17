@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings | Blissful Adobes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2; --surface: #FFFFFF; --primary: #1B4332; --primary-light: #2D6A4F;
+      --gold: #C9A227; --text: #1E2421; --muted: #5C6660; --border: #E6E0D4; --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    h1, h2, h3, .brand-title { font-family: 'Playfair Display', Georgia, serif; }
+    a { text-decoration: none; color: inherit; }
+
+    .navbar { background: rgba(250, 247, 242, 0.95); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+    .brand-icon { width: 36px; height: 36px; background: var(--primary); color: var(--gold); border-radius: 10px; display: grid; place-items: center; font-family: 'Playfair Display', serif; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; list-style: none; }
+    .nav-links a { font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); font-weight: 600; }
+    .btn-nav { background: var(--primary); color: #fff !important; padding: 0.6rem 1.25rem; border-radius: 999px; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border); padding: 0.45rem 0.7rem; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.75rem; }
+    h1 { color: var(--primary); margin-bottom: 0.4rem; }
+    .search-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; margin-top: 1.25rem; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 0.35rem; }
+    .field input { width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 10px; font-family: inherit; background: #FCFBF9; }
+    .btn-primary { background: var(--primary); color: #fff; border: none; padding: 0.82rem 1.6rem; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .btn-danger { background: #FDF2F2; color: #9B1C1C; border: 1px solid #F5C2C7; padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    .booking-item { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+    .badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-Confirmed { background: #EDF6F0; color: #1B4332; }
+    .badge-Checked-In { background: #E8F0FE; color: #1967D2; }
+    .badge-Cancelled { background: #FDF2F2; color: #9B1C1C; }
+
+    .alert-success { background: #EDF6F0; border: 1px solid #C3E6CB; color: #1B4332; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem; }
+    footer { background: #143125; color: #D8E2DC; padding: 2.5rem 1.5rem; margin-top: 4rem; text-align: center; font-size: 0.9rem; }
+
+    @media (max-width: 720px) {
+      .search-grid { grid-template-columns: 1fr; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 1.25rem; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand"><span class="brand-icon">BA</span><span class="brand-title">Blissful Adobes</span></a>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/rooms">Rooms &amp; Budgets</a></li>
+        <li><a href="/explore">Live Hotels Online</a></li>
+        <li><a href="/my-bookings" class="active">My Bookings</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/admin">Staff Portal</a></li>
+        <li><a href="/book" class="btn-nav">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h1>Manage Your Reservations</h1>
+      <p style="color: var(--muted);">Enter your Booking ID (e.g., <code>BA-1A2B3C4D</code>) or Email address to view or cancel a stay.</p>
+      <form class="search-grid" method="GET" action="/my-bookings">
+        <div class="field">
+          <label for="booking_id">Booking ID</label>
+          <input type="text" id="booking_id" name="booking_id" value="{{ booking_id }}" placeholder="BA-XXXXXXXX" />
+        </div>
+        <div class="field">
+          <label for="guest_email">Guest Email</label>
+          <input type="email" id="guest_email" name="guest_email" value="{{ guest_email }}" placeholder="you@example.com" />
+        </div>
+        <button type="submit" class="btn-primary">Find Booking</button>
+      </form>
+    </div>
+
+    {% if message %}<div class="alert-success">{{ message }}</div>{% endif %}
+    {% if aws_error %}<div class="card" style="border-color: #F5C2C7; color: #9B1C1C;">AWS Error: {{ aws_error }}</div>{% endif %}
+
+    {% if bookings %}
+      {% for b in bookings %}
+      <div class="card booking-item">
+        <div>
+          <span class="badge badge-{{ b.status }}">{{ b.status }}</span>
+          <h2 style="color: var(--primary); margin: 0.4rem 0 0.25rem;">{{ b.room_name }}</h2>
+          <p style="font-size: 0.92rem; color: var(--muted);">
+            <strong>ID:</strong> {{ b.booking_id }} &bull;
+            <strong>Guest:</strong> {{ b.guest_name }} ({{ b.guest_email }})
+          </p>
+          <p style="font-size: 0.92rem; margin-top: 0.35rem;">
+            <strong>Dates:</strong> {{ b.check_in }} to {{ b.check_out }} ({{ b.nights }} nights) &bull;
+            <strong>Total:</strong> ${{ b.total_price }}
+            {% if b.coupon_code and b.coupon_code != 'None' %}
+            <span style="color: #2D6A4F;">(Coupon {{ b.coupon_code }}: -${{ b.discount_amount }})</span>
+            {% endif %}
+          </p>
+        </div>
+        <div>
+          {% if b.status != 'Cancelled' %}
+          <form method="POST" action="/my-bookings" onsubmit="return confirm('Cancel reservation {{ b.booking_id }}?');">
+            <input type="hidden" name="action" value="cancel" />
+            <input type="hidden" name="cancel_booking_id" value="{{ b.booking_id }}" />
+            <button type="submit" class="btn-danger">Cancel Reservation</button>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% elif booking_id or guest_email %}
+      <div class="card" style="text-align: center; color: var(--muted);">No reservations found matching your search.</div>
+    {% endif %}
+  </main>
+
+  <footer>&copy; 2026 Blissful Adobes Hotel Booking System &bull; Powered by Flask, Amazon DynamoDB &amp; Amazon SNS</footer>
+</body>
+</html>
